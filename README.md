@@ -1,4 +1,4 @@
-# Neural
+# Fennel
 
 Build web applications using React.js for the front end and python/flask for your backend API.
 

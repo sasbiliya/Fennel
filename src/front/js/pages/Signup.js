@@ -2,14 +2,14 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Box, Button, TextField, Typography, Grid, Link } from "@mui/material";
 import { CheckCircleOutline, People, School, GroupWork } from "@mui/icons-material"
-import "../../styles/signup.css";
+import "../../styles/Home/signup.css";
 
 
 export const Register = () => {
   const navigate = useNavigate();
 
   const [formData, setFormData] = useState({
-    name: '',
+    username: '',
     email: '',
     password: '',
     confirmPassword: '',
@@ -34,7 +34,7 @@ export const Register = () => {
 
     // Simple client-side validation
     if (
-      !formData.name ||
+      !formData.username ||
       !formData.email ||
       !formData.password ||
       !formData.confirmPassword
@@ -48,52 +48,46 @@ export const Register = () => {
       return;
     }
 
-    // TODO: Implement API call for user registration
-    // Example:
-    // try {
-    //   const response = await fetch('YOUR_REGISTER_API_ENDPOINT', {
-    //     method: 'POST',
-    //     headers: {
-    //       'Content-Type': 'application/json',
-    //     },
-    //     body: JSON.stringify({
-    //       name: formData.name,
-    //       email: formData.email,
-    //       password: formData.password,
-    //     }),
-    //   });
-    //
-    //   const data = await response.json();
-    //
-    //   if (!response.ok) {
-    //     setErrorMessage(data.message || 'Error registering user.');
-    //     return;
-    //   }
-    //
-    //   setErrorMessage('');
-    //   setSuccessMessage('Registration successful! You can now log in.');
-    //
-    //   // Clear the form
-    //   setFormData({
-    //     name: '',
-    //     email: '',
-    //     password: '',
-    //     confirmPassword: '',
-    //   });
-    //
-    //   // Redirect to login after a short delay
-    //   setTimeout(() => {
-    //     navigate('/login');
-    //   }, 2000);
-    // } catch (error) {
-    //   console.error('Error connecting to the server:', error);
-    //   setErrorMessage('Could not connect to the server.');
-    // }
+    try {
+      const response = await fetch('https://super-couscous-wr94q9xj47xgcgg9v-3001.app.github.dev/api/signup', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          username: formData.username,
+          email: formData.email,
+          password: formData.password,
+        }),
+      });
 
-    // Placeholder for future implementation
-    console.log('Register form submitted:', formData);
-    // You can remove the above line when implementing the API call
+      const data = await response.json();
+
+      if (!response.ok) {
+        setErrorMessage(data.msg || 'Error registering user.');
+        return;
+      }
+
+      setErrorMessage('');
+      setSuccessMessage('Registration successful! You can now log in.');
+
+      setFormData({
+        username: '',
+        email: '',
+        password: '',
+        confirmPassword: '',
+      });
+
+      setTimeout(() => {
+        navigate('/login');
+      }, 2000);
+    } catch (error) {
+      console.error('Error connecting to the server:', error);
+      setErrorMessage('Could not connect to the server.');
+    }
   };
+
+   
 
   return (
     <Grid container className="signup-container">
@@ -152,9 +146,9 @@ export const Register = () => {
             <TextField
               fullWidth
               variant="outlined"
-              label="Name"
-              name="name"
-              value={formData.name}
+              label="Username"
+              name="username"
+              value={formData.username}
               onChange={handleChange}
               className="signup-input"
               sx={{ marginBottom: "20px" }}
